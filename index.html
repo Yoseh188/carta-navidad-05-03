@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para: Mary • Carta Navideña Nocturna</title>
+
+  <!-- Tipografías opcionales con caída inmediata a fuentes del sistema -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-night: #0b192c;
+      --paper-cream: #faf3e3;
+      --paper-light: #FCF7EE;
+      --ink-main: #2F2924;
+      --ink-muted: #61554A;
+      --winter-blue: #5A82A6;
+      --winter-blue-soft: #DCE7F0;
+      --ribbon-pink: #D98A9C;
+      --ribbon-pink-soft: #F4DFE4;
+      --border-soft: #D6C3A5;
+      --tulip-yellow: #E6C15A;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Source Sans 3', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--ink-main);
+      background-color: var(--bg-night);
+      background-image:
+        radial-gradient(circle at 20% 0%, rgba(56, 94, 132, 0.35) 0%, transparent 52%),
+        radial-gradient(circle at 82% 95%, rgba(90, 130, 166, 0.14) 0%, transparent 45%),
+        linear-gradient(180deg, #071220 0%, #0b192c 58%, #081424 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 72px 16px 32px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-lora {
+      font-family: 'Lora', Georgia, 'Times New Roman', serif;
+    }
+
+    /* Nieve ligera de fondo */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Guirnalda superior */
+    .garland-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 70px;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    @keyframes twinkleWarm {
+      0%, 100% { opacity: 0.95; }
+      50% { opacity: 0.48; }
+    }
+
+    .bulb {
+      animation: twinkleWarm 3.6s ease-in-out infinite;
+    }
+    .bulb.b2 { animation-delay: 0.8s; }
+    .bulb.b3 { animation-delay: 1.6s; }
+    .bulb.b4 { animation-delay: 2.3s; }
+
+    /* Hoja de papel crema */
+    .paper-card {
+      background-color: var(--paper-cream);
+      background-image:
+        radial-gradient(rgba(130, 102, 70, 0.045) 1px, transparent 0),
+        linear-gradient(180deg, #F8F0E0 0%, #F5EAD6 62%, #EFE1C8 100%);
+      background-size: 22px 22px, 100% 100%;
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      box-shadow:
+        0 20px 44px rgba(5, 13, 24, 0.45),
+        inset 0 0 0 6px rgba(255, 250, 242, 0.42);
+      position: relative;
+    }
+
+    .paper-inner-frame {
+      border: 1px dashed rgba(168, 143, 108, 0.55);
+      border-radius: 12px;
+      padding: 26px 20px;
+      position: relative;
+    }
+
+    .tape-top {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 92px;
+      height: 22px;
+      border-radius: 3px;
+      background: linear-gradient(
+        90deg,
+        rgba(90, 130, 166, 0.72) 0%,
+        rgba(90, 130, 166, 0.55) 50%,
+        rgba(217, 138, 156, 0.58) 50%,
+        rgba(217, 138, 156, 0.75) 100%
+      );
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.16);
+      pointer-events: none;
+    }
+
+    .postmark {
+      border: 1.5px dashed rgba(90, 130, 166, 0.6);
+      color: #4D6B85;
+      transform: rotate(6deg);
+      background-color: rgba(252, 247, 238, 0.72);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      line-height: 1.25;
+      text-align: center;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(95deg, #5A82A6 0%, #6E7FA3 48%, #D98A9C 100%);
+      color: #FFFDF9;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(90, 130, 166, 0.25);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.04);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    /* Vistas sin position:absolute oculto que trabe alturas */
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: block;
+      animation: fadeInView 0.32s ease;
+    }
+
+    @keyframes fadeInView {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Botón sorpresa de música con pulso suave para distinguirse de un adorno */
+    @keyframes softPulse {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+        box-shadow: 0 0 0 0 rgba(217, 138, 156, 0.35);
+      }
+      50% {
+        transform: translateY(-1px) scale(1.025);
+        box-shadow: 0 0 0 7px rgba(217, 138, 156, 0);
+      }
+    }
+
+    .surprise-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background-color: #FCF7EE;
+      border: 1.5px dashed #D98A9C;
+      color: #8F475A;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      animation: softPulse 2.8s ease-in-out infinite;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .surprise-pill:hover {
+      background-color: #F7E9EC;
+    }
+
+    .surprise-pill:active {
+      transform: scale(0.97);
+    }
+
+    /* Cajitas de notas */
+    .note-tile {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background-color: var(--paper-light);
+      border: 1px solid #DECDB2;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(74, 58, 40, 0.06);
+      transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .note-tile:active {
+      transform: scale(0.985);
+    }
+
+    .note-tile.read {
+      background-color: #F3EAD9;
+      border-color: #C4AE8E;
+    }
+
+    /* Caja 3 final */
+    .final-box-wrap {
+      display: none;
+      margin-top: 16px;
+    }
+
+    .final-box-wrap.revealed {
+      display: block;
+      animation: fadeInView 0.45s ease;
+    }
+
+    /* Modales limpios y seguros */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: rgba(10, 22, 36, 0.72);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 364px;
+      animation: modalPop 0.22s ease;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: filter 0.18s ease, background-color 0.18s ease;
+    }
+
+    .link-btn:hover {
+      filter: brightness(0.98);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nieve ligera -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Guirnalda superior -->
+  <div class="garland-wrap" aria-hidden="true">
+    <svg width="100%" height="70" viewBox="0 0 420 70" preserveAspectRatio="xMidYMin slice" fill="none">
+      <path d="M-10,12 Q65,46 140,18 T290,20 T430,10" stroke="#0A1726" stroke-width="2.2" />
+      <g class="bulb">
+        <circle cx="42" cy="28" r="9" fill="#F7D794" opacity="0.24" />
+        <circle cx="42" cy="28" r="4" fill="#FFF3C8" />
+      </g>
+      <g class="bulb b2">
+        <circle cx="102" cy="30" r="10" fill="#F7D794" opacity="0.22" />
+        <circle cx="102" cy="30" r="4.2" fill="#FFE7A3" />
+      </g>
+      <g class="bulb b3">
+        <circle cx="168" cy="18" r="9" fill="#F7D794" opacity="0.22" />
+        <circle cx="168" cy="18" r="3.8" fill="#FFF3C8" />
+      </g>
+      <g class="bulb b4">
+        <circle cx="232" cy="29" r="10" fill="#F7D794" opacity="0.25" />
+        <circle cx="232" cy="29" r="4.2" fill="#FFE7A3" />
+      </g>
+      <g class="bulb b2">
+        <circle cx="302" cy="21" r="9.5" fill="#F7D794" opacity="0.22" />
+        <circle cx="302" cy="21" r="4" fill="#FFF3C8" />
+      </g>
+      <g class="bulb b3">
+        <circle cx="368" cy="24" r="10" fill="#F7D794" opacity="0.22" />
+        <circle cx="368" cy="24" r="4" fill="#FFE7A3" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Contenedor principal -->
+  <main style="position: relative; z-index: 10; width: 100%; max-width: 396px;">
+    <div class="paper-card" style="padding: 12px;">
+      <div class="tape-top" aria-hidden="true"></div>
+
+      <div class="paper-inner-frame">
+
+        <!-- 1. PORTADA -->
+        <section id="view-cover" class="view-panel active" style="text-align: center;">
+          <div style="display: flex; justify-content: flex-end; margin-bottom: 10px;">
+            <div class="postmark">
+              Envío Especial<br />
+              <span style="color: #C27185;">• Navidad •</span>
+            </div>
+          </div>
+
+          <!-- Sobre con cintas azul y rosa + tulipán -->
+          <div style="display: flex; justify-content: center; margin-bottom: 18px;">
+            <svg width="148" height="98" viewBox="0 0 160 110" fill="none">
+              <rect x="18" y="20" width="124" height="74" rx="8" fill="#FBF5E9" stroke="#CBB594" stroke-width="2" />
+              <path d="M20 91L64 56" stroke="#DECBB0" stroke-width="1.5" />
+              <path d="M140 91L96 56" stroke="#DECBB0" stroke-width="1.5" />
+              <path d="M20 22L80 62L140 22" fill="#F2E5CE" stroke="#CBB594" stroke-width="1.8" stroke-linejoin="round" />
+              <rect x="73" y="20" width="14" height="74" fill="#5A82A6" opacity="0.88" />
+              <rect x="18" y="50" width="124" height="12" fill="#D98A9C" opacity="0.85" />
+              <path d="M80 56C72 46 58 45 59 54C60 61 72 60 80 56Z" fill="#E39EAE" stroke="#C47185" stroke-width="1.2" />
+              <path d="M80 56C88 46 102 45 101 54C100 61 88 60 80 56Z" fill="#739BBD" stroke="#4D7192" stroke-width="1.2" />
+              <g transform="translate(88, 30) rotate(18)">
+                <path d="M6 12v11" stroke="#648364" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M6 2C4 4 3.5 6.8 4 9.5C4.5 11.2 5.3 12 6 12C6.7 12 7.5 11.2 8 9.5C8.5 6.8 8 4 6 2Z" fill="#E6C15A" />
+              </g>
+              <circle cx="80" cy="56" r="5" fill="#F5EAD6" stroke="#CBB594" stroke-width="1.5" />
+            </svg>
+          </div>
+
+          <p style="margin: 0 0 4px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: #7D6E5E;">
+            De Yosue • tu contraparte
+          </p>
+          <h1 class="font-lora" style="margin: 0 0 22px; font-size: 1.95rem; font-weight: 600; color: #2B2520;">
+            Para: Mary
+          </h1>
+
+          <button id="btn-open" type="button" class="btn-primary">
+            Abrir regalo
+          </button>
+
+          <div style="margin-top: 22px; padding-top: 14px; border-top: 1px solid #E0D0B7; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 12px; color: #6A5E52;">
+            <span style="width: 8px; height: 8px; border-radius: 999px; background: #5A82A6;"></span>
+            <span>Edición azul × rosa</span>
+            <span style="width: 8px; height: 8px; border-radius: 999px; background: #D98A9C;"></span>
+          </div>
+        </section>
+
+        <!-- 2. INTERIOR DE LA CARTA -->
+        <section id="view-letter" class="view-panel">
+          <div style="display: flex; justify-content: center; margin-bottom: 14px;">
+            <button id="tulip-btn" type="button" class="surprise-pill">
+              <span aria-hidden="true">♪</span>
+              <span>¿Un detalle extra?</span>
+            </button>
+          </div>
+
+          <header style="text-align: center; margin-bottom: 18px;">
+            <p style="margin: 0 0 2px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: #7D6E5E;">
+              DE YOSUE PARA RISITOS DE ORO
+            </p>
+            <h2 class="font-lora" style="margin: 0; font-size: 1.42rem; font-weight: 600; color: #2B2520;">
+              Notas para ti
+            </h2>
+            <p id="progress-hint" style="margin: 4px 0 0; font-size: 13px; color: #6E6053;">
+              Abre las dos primeras para ver el final (0/2)
+            </p>
+          </header>
+
+          <!-- Solo 2 notas al inicio -->
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <!-- Nota 1: Envío entre estados -->
+            <button type="button" data-note="1" class="note-tile">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <span style="width: 46px; height: 46px; border-radius: 12px; background: #DCE7F0; border: 1px solid #BBD0E2; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                  <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
+                    <rect x="6" y="11" width="28" height="20" rx="3.5" fill="#FCF7EE" stroke="#9DB6CC" stroke-width="1.5" />
+                    <path d="M7 13L20 22L33 13" stroke="#5A82A6" stroke-width="1.5" stroke-linejoin="round" />
+                    <rect x="17.5" y="11" width="5" height="20" fill="#5A82A6" opacity="0.82" />
+                    <rect x="6" y="19.5" width="28" height="3.5" fill="#D98A9C" opacity="0.72" />
+                  </svg>
+                </span>
+                <div>
+                  <span style="display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #5A82A6;">Nota 1</span>
+                  <span class="font-lora" style="display: block; font-size: 1.08rem; font-weight: 600; color: #2F2924;">La excusa</span>
+                </div>
+              </div>
+              <span class="status-badge" style="width: 24px; height: 24px; border-radius: 999px; border: 1px solid #D4C2A6; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #8B7B6B; flex-shrink: 0;">•</span>
+            </button>
+
+            <!-- Nota 2: Sushi y tulipanes -->
+            <button type="button" data-note="2" class="note-tile">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <span style="width: 46px; height: 46px; border-radius: 12px; background: #F4DFE4; border: 1px solid #E5C1CB; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                  <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
+                    <ellipse cx="16.5" cy="29.5" rx="11.5" ry="3.2" fill="#E6D7BE" stroke="#B8A387" stroke-width="1.2" />
+                    <rect x="8.5" y="21" width="7.5" height="7.5" rx="2" fill="#2E3B3E" />
+                    <ellipse cx="12.25" cy="21.5" rx="3.75" ry="1.8" fill="#FCF7EE" />
+                    <ellipse cx="12.25" cy="21.5" rx="1.6" ry="0.85" fill="#E39EAE" />
+                    <rect x="17.5" y="21" width="7.5" height="7.5" rx="2" fill="#2E3B3E" />
+                    <ellipse cx="21.25" cy="21.5" rx="3.75" ry="1.8" fill="#FCF7EE" />
+                    <ellipse cx="21.25" cy="21.5" rx="1.6" ry="0.85" fill="#E6C15A" />
+                    <g transform="translate(24, 6)">
+                      <path d="M6 12v14.5" stroke="#5E7E5F" stroke-width="1.6" stroke-linecap="round" />
+                      <path d="M6 3.5c-1.5 1.5-2 3.5-1.6 5.6 0 1.4.8 2.4 1.6 2.4s1.6-1 1.6-2.4c.4-2.1-.1-4.1-1.6-5.6Z" fill="#D98A9C" />
+                      <path d="M9.5 5.8c.5 1.6.2 3.9-1.1 5-.7.6-1.5.7-2.4.5.4-2.1 1.4-4.1 3.5-5.5Z" fill="#E6C15A" />
+                    </g>
+                  </svg>
+                </span>
+                <div>
+                  <span style="display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #C27185;">Nota 2</span>
+                  <span class="font-lora" style="display: block; font-size: 1.08rem; font-weight: 600; color: #2F2924;">El guiño</span>
+                </div>
+              </div>
+              <span class="status-badge" style="width: 24px; height: 24px; border-radius: 999px; border: 1px solid #D4C2A6; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #8B7B6B; flex-shrink: 0;">•</span>
+            </button>
+          </div>
+
+          <!-- Nota 3: El mensaje real (desbloqueada tras leer 2/2) -->
+          <div id="final-box-wrap" class="final-box-wrap">
+            <div style="border-radius: 16px; background: #FCF7EE; border: 2px solid #D4B895; padding: 18px; text-align: center; box-shadow: 0 6px 16px rgba(47, 41, 36, 0.08);">
+              <span style="display: inline-block; padding: 2px 10px; border-radius: 999px; background: #DCE7F0; color: #3B6285; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px;">
+                El mensaje real
+              </span>
+              <p class="font-lora" style="margin: 0 0 12px; font-size: 1.02rem; line-height: 1.6; color: #2F2924;">
+                Ya en serio, Rulitos: gracias por haber estado en los buenos y en los no tan buenos momentos, y por ser siempre tan amable conmigo. Te quiero mucho, cuídate. Feliz Navidad 💙.
+              </p>
+              <p class="font-lora" style="margin: 0; font-style: italic; font-size: 0.94rem; color: #6A5C4F;">
+                — Yosue
+              </p>
+            </div>
+          </div>
+
+          <!-- Controles discretos al final -->
+          <div style="margin-top: 20px; display: flex; align-items: center; justify-content: center; gap: 16px; font-size: 12.5px;">
+            <button id="btn-reset-notes" type="button" style="background: none; border: none; color: #6E6053; font-weight: 700; text-decoration: underline; cursor: pointer;">
+              Volver a ver las notas
+            </button>
+            <span style="color: #CBB79A;">•</span>
+            <button id="btn-close-letter" type="button" style="background: none; border: none; color: #6E6053; font-weight: 700; text-decoration: underline; cursor: pointer;">
+              Cerrar carta
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal de nota -->
+  <div id="note-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-sheet paper-card" style="padding: 10px;">
+      <div class="paper-inner-frame" style="text-align: center;">
+        <span id="modal-tag" style="display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px;">
+          Nota
+        </span>
+        <h3 id="modal-title" class="font-lora" style="margin: 0 0 12px; font-size: 1.35rem; font-weight: 600; color: #2B2520;">
+          Título
+        </h3>
+        <p id="modal-body" style="margin: 0 0 22px; font-size: 1.02rem; line-height: 1.62; color: #433A32;">
+          Mensaje
+        </p>
+        <button id="modal-close" type="button" style="width: 100%; padding: 11px 16px; border-radius: 
