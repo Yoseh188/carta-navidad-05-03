@@ -528,25 +528,48 @@
     const read = new Set();
 
     const notas = {
-      "1": { tag: "Nota 1", title: "Envío entre estados", body: "Pon aquí el texto real de la nota 1." },
-      "2": { tag: "Nota 2", title: "Sushi y tulipanes", body: "Pon aquí el texto real de la nota 2." }
+      "1": {
+        tag: "Nota 1",
+        title: "Envío entre estados",
+        body: "Aunque estemos en estados distintos, este detalle llega igual para recordarte lo importante que eres."
+      },
+      "2": {
+        tag: "Nota 2",
+        title: "Sushi y tulipanes",
+        body: "Queda pendiente el sushi y los tulipanes cuando nos toque vernos de nuevo."
+      }
+    };
+
+    const abrirModal = (tag, title, body, key) => {
+      if (!modal) return;
+      if (modalTag) modalTag.textContent = tag;
+      if (modalTitle) modalTitle.textContent = title;
+      if (modalBody) modalBody.textContent = body;
+      modal.style.display = "flex";
+      if (key) {
+        read.add(key);
+        if (progressHint) {
+          progressHint.textContent = `Abre las dos primeras para ver el final (${Math.min(read.size, 2)}/2)`;
+        }
+        if (finalBox && read.size >= 2) finalBox.style.display = "block";
+      }
     };
 
     document.querySelectorAll(".note-tile").forEach((tile) => {
       tile.addEventListener("click", () => {
         const key = tile.getAttribute("data-note");
         const item = notas[key];
-        if (!modal || !item) return;
-        if (modalTag) modalTag.textContent = item.tag;
-        if (modalTitle) modalTitle.textContent = item.title;
-        if (modalBody) modalBody.textContent = item.body;
-        modal.style.display = "flex";
-        read.add(key);
-        if (progressHint) {
-          progressHint.textContent = `Abre las dos primeras para ver el final (${Math.min(read.size, 2)}/2)`;
-        }
-        if (finalBox && read.size >= 2) finalBox.style.display = "block";
+        if (!item) return;
+        abrirModal(item.tag, item.title, item.body, key);
       });
+    });
+
+    document.getElementById("tulip-btn")?.addEventListener("click", () => {
+      abrirModal(
+        "Detalle extra",
+        "Un tulipán de bolsillo",
+        "Feliz Navidad, Risitos de Oro. Que no te falte calma ni motivos para sonreír."
+      );
     });
 
     if (modalClose && modal) {
