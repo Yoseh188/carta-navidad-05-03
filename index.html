@@ -527,15 +527,18 @@
     const progressHint = document.getElementById("progress-hint");
     const read = new Set();
 
-    // Pega aquí tus textos originales tal cual (sin cambiarlos)
     const notas = {
-      "1": { tag: "", title: "", body: "" },
-      "2": { tag: "", title: "", body: "" }
+      "1": {
+        tag: "Nota 1",
+        title: "La excusa",
+        body: "Como el envío entre estados sale caro y nos toca estar lejos, te mandé esta carta digital. Eso sí, va a escala compacta para que no te quede alta."
+      },
+      "2": {
+        tag: "Nota 2",
+        title: "Sushi y tulipanes",
+        body: "Tú con tus K-dramas, tu sushi y esas ganas de ser doctora; yo con mis animes, mi música y peleando con ingeniería. Cada quien en su propio camino, pero me da siempre gusto poder contar contigo."
+      }
     };
-
-    // Pega aquí tu enlace o ruta de música (ej. "musica.mp3")
-    const musicaSrc = "";
-    const audio = musicaSrc ? new Audio(musicaSrc) : null;
 
     const abrirModal = (tag, title, body, key) => {
       if (!modal) return;
@@ -562,14 +565,11 @@
     });
 
     document.getElementById("tulip-btn")?.addEventListener("click", () => {
-      if (audio) {
-        if (audio.paused) {
-          audio.play().catch(() => {});
-        } else {
-          audio.pause();
-        }
-      }
-      abrirModal("", "", "");
+      abrirModal(
+        "Detalle extra",
+        "Música para acompañar",
+        "Busca esta canción en Spotify o YouTube:\n\n[Escribe aquí el nombre de la canción y el artista]"
+      );
     });
 
     if (modalClose && modal) {
