@@ -505,63 +505,67 @@
   </div>
 
   <script>
-    (() => {
-      const cover = document.getElementById("gift-cover") || document.querySelector(".gift-cover, .cover-card");
-      const letter = document.getElementById("letter-view") || document.querySelector("main");
-      const openBtn =
-        document.getElementById("btn-open-gift") ||
-        Array.from(document.querySelectorAll("button")).find((b) => /abrir/i.test(b.textContent || ""));
+  (() => {
+    const openBtn = document.getElementById("btn-open");
+    const letter = document.getElementById("view-letter");
+    const cover = openBtn ? openBtn.closest("section") : null;
 
-      if (openBtn) {
-        openBtn.addEventListener("click", () => {
-          if (cover) cover.style.display = "none";
-          if (letter) letter.style.display = "block";
-        });
-      }
-
-      const modal = document.getElementById("note-modal");
-      const modalClose = document.getElementById("modal-close");
-      const modalTag = document.getElementById("modal-tag");
-      const modalTitle = document.getElementById("modal-title");
-      const modalBody = document.getElementById("modal-body");
-      const finalBox = document.getElementById("final-box-wrap");
-      const read = new Set();
-
-      const notas = {
-        "1": { tag: "Nota 1", title: "La excusa", body: "Pon aquí el texto de la nota 1." },
-        "2": { tag: "Nota 2", title: "El guiño", body: "Pon aquí el texto de la nota 2." }
-      };
-
-      document.querySelectorAll(".note-tile").forEach((tile) => {
-        tile.addEventListener("click", () => {
-          const key = tile.getAttribute("data-note");
-          const item = notas[key];
-          if (!modal || !item) return;
-          if (modalTag) modalTag.textContent = item.tag;
-          if (modalTitle) modalTitle.textContent = item.title;
-          if (modalBody) modalBody.textContent = item.body;
-          modal.style.display = "flex";
-          read.add(key);
-          if (finalBox && read.size >= 2) finalBox.style.display = "block";
-        });
+    if (openBtn && letter) {
+      openBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (cover) cover.style.setProperty("display", "none", "important");
+        letter.style.setProperty("display", "block", "important");
       });
+    }
 
-      if (modalClose && modal) {
-        modalClose.addEventListener("click", () => {
-          modal.style.display = "none";
-        });
-      }
+    const modal = document.getElementById("note-modal");
+    const modalClose = document.getElementById("modal-close");
+    const modalTag = document.getElementById("modal-tag");
+    const modalTitle = document.getElementById("modal-title");
+    const modalBody = document.getElementById("modal-body");
+    const finalBox = document.getElementById("final-box-wrap");
+    const progressHint = document.getElementById("progress-hint");
+    const read = new Set();
 
-      document.getElementById("btn-reset-notes")?.addEventListener("click", () => {
-        read.clear();
-        if (finalBox) finalBox.style.display = "none";
+    const notas = {
+      "1": { tag: "Nota 1", title: "Envío entre estados", body: "Pon aquí el texto real de la nota 1." },
+      "2": { tag: "Nota 2", title: "Sushi y tulipanes", body: "Pon aquí el texto real de la nota 2." }
+    };
+
+    document.querySelectorAll(".note-tile").forEach((tile) => {
+      tile.addEventListener("click", () => {
+        const key = tile.getAttribute("data-note");
+        const item = notas[key];
+        if (!modal || !item) return;
+        if (modalTag) modalTag.textContent = item.tag;
+        if (modalTitle) modalTitle.textContent = item.title;
+        if (modalBody) modalBody.textContent = item.body;
+        modal.style.display = "flex";
+        read.add(key);
+        if (progressHint) {
+          progressHint.textContent = `Abre las dos primeras para ver el final (${Math.min(read.size, 2)}/2)`;
+        }
+        if (finalBox && read.size >= 2) finalBox.style.display = "block";
       });
+    });
 
-      document.getElementById("btn-close-letter")?.addEventListener("click", () => {
-        if (letter) letter.style.display = "none";
-        if (cover) cover.style.display = "block";
+    if (modalClose && modal) {
+      modalClose.addEventListener("click", () => {
+        modal.style.display = "none";
       });
-    })();
-  </script>
+    }
+
+    document.getElementById("btn-reset-notes")?.addEventListener("click", () => {
+      read.clear();
+      if (progressHint) progressHint.textContent = "Abre las dos primeras para ver el final (0/2)";
+      if (finalBox) finalBox.style.display = "none";
+    });
+
+    document.getElementById("btn-close-letter")?.addEventListener("click", () => {
+      if (letter) letter.style.setProperty("display", "none", "important");
+      if (cover) cover.style.setProperty("display", "block", "important");
+    });
+  })();
+</script>
 </body>
 </html>
