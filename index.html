@@ -493,17 +493,75 @@
     </div>
   </main>
 
-  <!-- Modal de nota -->
-  <div id="note-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-sheet paper-card" style="padding: 10px;">
-      <div class="paper-inner-frame" style="text-align: center;">
-        <span id="modal-tag" style="display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px;">
-          Nota
-        </span>
-        <h3 id="modal-title" class="font-lora" style="margin: 0 0 12px; font-size: 1.35rem; font-weight: 600; color: #2B2520;">
-          Título
-        </h3>
-        <p id="modal-body" style="margin: 0 0 22px; font-size: 1.02rem; line-height: 1.62; color: #433A32;">
-          Mensaje
-        </p>
-        <button id="modal-close" type="button" style="width: 100%; padding: 11px 16px; border-radius: 
+    <div id="note-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" style="display:none;">
+    <div class="modal-sheet paper-card" style="padding:10px;">
+      <div class="paper-inner-frame" style="text-align:center;">
+        <span id="modal-tag" style="display:inline-block; padding:2px 10px; border-radius:999px; font-size:11px;">Nota</span>
+        <h3 id="modal-title" class="font-lora" style="margin:0 0 12px; font-size:1.35rem; font-weight:600; color:#2B2520;">Título</h3>
+        <p id="modal-body" style="margin:0 0 22px; font-size:1.02rem; line-height:1.62; color:#433A32;">Mensaje</p>
+        <button id="modal-close" type="button" style="width:100%; padding:11px 16px; border-radius:12px;">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const cover = document.getElementById("gift-cover") || document.querySelector(".gift-cover, .cover-card");
+      const letter = document.getElementById("letter-view") || document.querySelector("main");
+      const openBtn =
+        document.getElementById("btn-open-gift") ||
+        Array.from(document.querySelectorAll("button")).find((b) => /abrir/i.test(b.textContent || ""));
+
+      if (openBtn) {
+        openBtn.addEventListener("click", () => {
+          if (cover) cover.style.display = "none";
+          if (letter) letter.style.display = "block";
+        });
+      }
+
+      const modal = document.getElementById("note-modal");
+      const modalClose = document.getElementById("modal-close");
+      const modalTag = document.getElementById("modal-tag");
+      const modalTitle = document.getElementById("modal-title");
+      const modalBody = document.getElementById("modal-body");
+      const finalBox = document.getElementById("final-box-wrap");
+      const read = new Set();
+
+      const notas = {
+        "1": { tag: "Nota 1", title: "La excusa", body: "Pon aquí el texto de la nota 1." },
+        "2": { tag: "Nota 2", title: "El guiño", body: "Pon aquí el texto de la nota 2." }
+      };
+
+      document.querySelectorAll(".note-tile").forEach((tile) => {
+        tile.addEventListener("click", () => {
+          const key = tile.getAttribute("data-note");
+          const item = notas[key];
+          if (!modal || !item) return;
+          if (modalTag) modalTag.textContent = item.tag;
+          if (modalTitle) modalTitle.textContent = item.title;
+          if (modalBody) modalBody.textContent = item.body;
+          modal.style.display = "flex";
+          read.add(key);
+          if (finalBox && read.size >= 2) finalBox.style.display = "block";
+        });
+      });
+
+      if (modalClose && modal) {
+        modalClose.addEventListener("click", () => {
+          modal.style.display = "none";
+        });
+      }
+
+      document.getElementById("btn-reset-notes")?.addEventListener("click", () => {
+        read.clear();
+        if (finalBox) finalBox.style.display = "none";
+      });
+
+      document.getElementById("btn-close-letter")?.addEventListener("click", () => {
+        if (letter) letter.style.display = "none";
+        if (cover) cover.style.display = "block";
+      });
+    })();
+  </script>
+</body>
+</html>
