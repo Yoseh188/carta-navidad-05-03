@@ -527,18 +527,15 @@
     const progressHint = document.getElementById("progress-hint");
     const read = new Set();
 
+    // Pega aquí tus textos originales tal cual (sin cambiarlos)
     const notas = {
-      "1": {
-        tag: "Nota 1",
-        title: "Envío entre estados",
-        body: "Aunque estemos en estados distintos, este detalle llega igual para recordarte lo importante que eres."
-      },
-      "2": {
-        tag: "Nota 2",
-        title: "Sushi y tulipanes",
-        body: "Queda pendiente el sushi y los tulipanes cuando nos toque vernos de nuevo."
-      }
+      "1": { tag: "", title: "", body: "" },
+      "2": { tag: "", title: "", body: "" }
     };
+
+    // Pega aquí tu enlace o ruta de música (ej. "musica.mp3")
+    const musicaSrc = "";
+    const audio = musicaSrc ? new Audio(musicaSrc) : null;
 
     const abrirModal = (tag, title, body, key) => {
       if (!modal) return;
@@ -565,11 +562,14 @@
     });
 
     document.getElementById("tulip-btn")?.addEventListener("click", () => {
-      abrirModal(
-        "Detalle extra",
-        "Un tulipán de bolsillo",
-        "Feliz Navidad, Risitos de Oro. Que no te falte calma ni motivos para sonreír."
-      );
+      if (audio) {
+        if (audio.paused) {
+          audio.play().catch(() => {});
+        } else {
+          audio.pause();
+        }
+      }
+      abrirModal("", "", "");
     });
 
     if (modalClose && modal) {
