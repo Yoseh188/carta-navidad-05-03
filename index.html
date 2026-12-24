@@ -535,9 +535,35 @@
       },
       "2": {
         tag: "Nota 2",
-        title: "Sushi y tulipanes",
+        title: "El guiño",
         body: "Tú con tus K-dramas, tu sushi y esas ganas de ser doctora; yo con mis animes, mi música y peleando con ingeniería. Cada quien en su propio camino, pero me da siempre gusto poder contar contigo."
       }
+    };
+
+    const marcarLeida = (key) => {
+      const tile = document.querySelector(`.note-tile[data-note="${key}"]`);
+      if (!tile) return;
+      tile.classList.add("is-read");
+      const badge = tile.querySelector(".status-badge");
+      if (badge) {
+        badge.textContent = "✓";
+        badge.style.background = "#5A82A6";
+        badge.style.color = "#FCF7EE";
+        badge.style.borderColor = "#5A82A6";
+      }
+    };
+
+    const resetearMarcas = () => {
+      document.querySelectorAll(".note-tile").forEach((tile) => {
+        tile.classList.remove("is-read");
+        const badge = tile.querySelector(".status-badge");
+        if (badge) {
+          badge.textContent = "";
+          badge.style.background = "";
+          badge.style.color = "";
+          badge.style.borderColor = "";
+        }
+      });
     };
 
     const abrirModal = (tag, title, body, key) => {
@@ -548,6 +574,7 @@
       modal.style.display = "flex";
       if (key) {
         read.add(key);
+        marcarLeida(key);
         if (progressHint) {
           progressHint.textContent = `Abre las dos primeras para ver el final (${Math.min(read.size, 2)}/2)`;
         }
@@ -567,8 +594,8 @@
     document.getElementById("tulip-btn")?.addEventListener("click", () => {
       abrirModal(
         "Detalle extra",
-        "Música para acompañar",
-        "Busca esta canción en Spotify o YouTube:\n\n[Escribe aquí el nombre de la canción y el artista]"
+        "Weather Sweater",
+        "Búscala en Spotify o YouTube como: Weather Sweater"
       );
     });
 
@@ -580,6 +607,7 @@
 
     document.getElementById("btn-reset-notes")?.addEventListener("click", () => {
       read.clear();
+      resetearMarcas();
       if (progressHint) progressHint.textContent = "Abre las dos primeras para ver el final (0/2)";
       if (finalBox) finalBox.style.display = "none";
     });
